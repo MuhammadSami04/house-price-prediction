@@ -7,13 +7,29 @@ app = Flask(__name__, template_folder='templates', static_folder='static')
 
 # Get the directory of the current script
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "model.pkl")
+SCALER_PATH = os.path.join(BASE_DIR, "scaler.pkl")
+
+model = None
+scaler = None
+try:
+    with open(MODEL_PATH, "rb") as f:
+        model = pickle.load(f)
+    with open(SCALER_PATH, "rb") as f:
+        scaler = pickle.load(f)
+    print("✓ Loaded model and scaler successfully.")
+except Exception as e:
+    print(f"⚠️ Failed to load model or scaler: {e}")
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
-@app.route("/predict", methods=["POST"])
+@app.route("/predict", methods=["GET", "POST"])
 def predict():
+    if request.method == "GET":
+        return render_template("index.html")
+
     try:
         # Load model and scaler from the correct path
         model_path = os.path.join(BASE_DIR, "model.pkl")

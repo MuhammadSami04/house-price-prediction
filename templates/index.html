@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="header">
+            <h1>🏘️ Pakistan House Price Predictor</h1>
+            <p class="subtitle">AI-Powered Real Estate Valuation for Pakistan</p>
+        </div>
+        
+        <form method="POST" action="/predict" class="form">
+            <div class="form-group">
+                <label>Median Income</label>
+                <input type="number" step="0.1" name="MedInc" placeholder="10.5" min="0" required>
+                <small>Median income for the area (normalized scale)</small>
+            </div>
+
+            <div class="form-group">
+                <label>House Age</label>
+                <input type="number" step="1" name="HouseAge" placeholder="15" min="0" required>
+                <small>Age of the property in years</small>
+            </div>
+
+            <div class="form-group">
+                <label>Average Rooms</label>
+                <input type="number" step="0.1" name="AveRooms" placeholder="5.5" min="0" required>
+                <small>Average number of rooms per dwelling</small>
+            </div>
+
+            <div class="form-group">
+                <label>Average Bedrooms</label>
+                <input type="number" step="0.1" name="AveBedrms" placeholder="2.5" min="0" required>
+                <small>Average number of bedrooms per dwelling</small>
+            </div>
+
+            <div class="form-group">
+                <label>Population</label>
+                <input type="number" step="1" name="Population" placeholder="3000" min="0" required>
+                <small>Population of the neighborhood or region</small>
+            </div>
+
+            <div class="form-group">
+                <label>Average Occupancy</label>
+                <input type="number" step="0.1" name="AveOccup" placeholder="3.5" min="0" required>
+                <small>Average number of occupants per household</small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Latitude</label>
+                    <input type="number" step="0.001" name="Latitude" placeholder="31.520" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Longitude</label>
+                    <input type="number" step="0.001" name="Longitude" placeholder="74.358" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result-box">
+            <p class="result-label">Estimated Property Value</p>
+            <h2 class="result-price">{{ prediction }}</h2>
+            <p class="result-note">*Based on ML model trained on Pakistan real estate data</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
